@@ -9,17 +9,36 @@ export default function App() {
   const [isLoggIn, setIsLoggIn] = useState(false);
   const [isRegister, setIsRegister] = useState(false);
 
-  const registerUser = async () => {
+  const registerUser = async  () => {
     if(username === ''|| password === '') {
-      Alert.alert('Error', 'Username and password are required.');
+      alert('Error', 'Username and password are required.');
       return;
     }
     try {
       await AsyncStorage.setItem('username', username);
       await AsyncStorage.setItem('password', password);
-      Alert.alert('Success', 'User registered successfully.');
+      alert('Success', 'User registered successfully.');
+      console.log('User registered:', username);
     } catch (error) {
-      Alert.alert('Error', 'Failed to register user.');
+      alert('Error', 'Failed to register user.');
+    }
+  }
+
+  const loginUser = async () => {
+    try {
+      const storedUsername = await AsyncStorage.getItem('username');
+      const storedPassword = await AsyncStorage.getItem('password');
+      
+      if (username === storedUsername && password === storedPassword) {
+        alert('Success', 'Login successful.');
+        setIsLoggIn(true);
+        console.log('isLoggIn:', isLoggIn);
+        console.log('User logged in:', username, "and password", password);
+      } else {
+        alert('Error', 'Invalid username or password.');
+      }
+    } catch (error) {
+      alert('Error', 'Failed to login user.');
     }
   }
 
@@ -52,17 +71,17 @@ export default function App() {
         height: 50,
         justifyContent: 'center'
       }}>
-        <Text style={{
-          color: 'white', fontSize: 26, width: '150px', shadowRadius: 20,  fontWeight: 'bold', textAlign: 'center'
+        <Text onPress={loginUser} style={{
+          color: 'white', fontSize: 26, width: '150px',   fontWeight: 'bold', textAlign: 'center'
         }}>Login</Text>
       </TouchableOpacity>
 
       <TouchableOpacity  style={{
         backgroundColor: 'orange',height: 50,marginTop: 10,justifyContent: 'center'
       }}>
-        <Text  style={{
-          color: 'white', fontSize: 26, width: '150px', shadowRadius: 20, fontWeight: 'bold', textAlign: 'center'
-        }} onPress={registerUser}>Register </Text>
+        <Text onPress={registerUser}  style={{
+          color: 'white', fontSize: 26, width: '150px',  fontWeight: 'bold', textAlign: 'center'
+        }} >Register </Text>
       </TouchableOpacity>
     </View>
   );
