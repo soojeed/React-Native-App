@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Alert, Image, TouchableOpacity} from 'react-native';
+import { View, Text, TextInput, Alert, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function App() {
@@ -41,6 +41,74 @@ export default function App() {
       alert('Error', 'Failed to login user.');
     }
   }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#0b3ebd",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  card: {
+    width: "85%",
+    backgroundColor: "#fff",
+    padding: 25,
+    borderRadius: 15,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 6,
+  },
+  title: {
+    fontSize: 60,
+    fontWeight: "700",
+    color: "#333",
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 40,
+    color: "#777",
+    marginBottom: 25,
+    textAlign: "center",
+  },
+  logoutBtn: {
+    backgroundColor: "#E53935",
+    paddingVertical: 20,
+    paddingHorizontal: 30,
+    borderRadius: 10,
+  },
+  logoutText: {
+    color: "#fff",
+    fontSize: 25,
+    fontWeight: "600",
+  },
+});
+
+ if(isLoggIn) {
+  return (
+    <View style={styles.container}>
+      <View style={styles.card}>
+        <Text style={styles.title}>Welcome Back 👋</Text>
+        <Text style={styles.subtitle}>
+          You are successfully logged in {username}!
+        </Text>
+
+    <TouchableOpacity style={styles.logoutBtn} onPress={()=> {
+          setIsLoggIn(false);
+          setUsername('');
+          setPassword('');
+    }}>
+          <Text style={styles.logoutText}>Logout</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
+
+
 
   return (
     <View style={{
