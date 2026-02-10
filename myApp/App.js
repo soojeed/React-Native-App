@@ -27,7 +27,7 @@ export default function App() {
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }) => (
           <View style={{ padding: 10, borderBottomWidth: 1 }}>
-            <Text>1{item}</Text>
+            <Text>{index+1}{item}</Text>
           </View>
         )}
       />
