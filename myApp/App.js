@@ -1,50 +1,36 @@
 import { useState } from "react";
+import { Text, View, TextInput, Button, FlatList} from "react-native";
 
-import { Text } from "react-native";
-import { TouchableOpacity } from "react-native";
-import { View } from "react-native";
-
-
-export default function App() { 
-  
+export default function App() {
   const [text, setText] = useState("");
+  const [items, setItems] = useState([]);
 
-  const Button = ({ title, color = "#ccc", action }) => (
-    <TouchableOpacity onPress={action} style={{ backgroundColor: color, padding: 10, margin: 5 }}>
-      <Text style={{ color: "white", fontSize: 16 }}>{title}</Text>
-
-    </TouchableOpacity>
-  );
+  const addItem = () => {
+    if (text.trim()) {
+      setItems([...items, text]);
+      setText("");
+    }
+  };
 
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text style={{ fontSize: 24, marginBottom: 20 }}>{text || ""}</Text>
-      <Button 
-        title="Change Text " 
-        color="#007BFF" 
-        action={() => setText("Text Changed!")} 
+    <View style={{ flex: 1, padding: 20, justifyContent: "center", alignItems: "center", paddingTop: 100 }}>
+      <Text style={{ fontSize: 24, marginBottom: 20 }}>My Item List</Text>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="Enter item"
+        style={{ borderWidth: 1, padding: 10, marginBottom: 10 }}
       />
-
-
-     <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 20}}>
-    <Button 
-        title="C" 
-        color="#f51d1d" 
-        action={() => setText("")} 
+      <Button title="Add Item" onPress={addItem} />
+      <FlatList
+        data={items}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <View style={{ padding: 10, borderBottomWidth: 1 }}>
+            <Text>1{item}</Text>
+          </View>
+        )}
       />
-      {/* <Button 
-        title="Set to Hello" 
-        color="#FFC107" 
-        action={() => setText("Hello!")} 
-      /> */}
-
-      <Button title="⌫" color="orange" action={() => setText(text.slice(0, -1))}/>
-
-      
-     </View>
-
-
     </View>
   );
 }
- 
