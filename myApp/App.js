@@ -1,36 +1,25 @@
-import { useState } from "react";
-import { Text, View, TextInput, Button, FlatList} from "react-native";
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+
+import LoginScreen from "./src/screens/LoginScreen";
+import SignupScreen from "./src/screens/SignupScreen";
+import BottomTabs from "./src/navigation/BottomTabs";
+import EventDetailsScreen from "./src/screens/EventDetailsScreen";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  const [text, setText] = useState("");
-  const [items, setItems] = useState([]);
-
-  const addItem = () => {
-    if (text.trim()) {
-      setItems([...items, text]);
-      setText("");
-    }
-  };
-
   return (
-    <View style={{ flex: 1, padding: 20, justifyContent: "center", alignItems: "center", paddingTop: 100 }}>
-      <Text style={{ fontSize: 24, marginBottom: 20 }}>My Item List</Text>
-      <TextInput
-        value={text}
-        onChangeText={setText}
-        placeholder="Enter item"
-        style={{ borderWidth: 1, padding: 10, marginBottom: 10 }}
-      />
-      <Button title="Add Item" onPress={addItem} />
-      <FlatList
-        data={items}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }) => (
-          <View style={{ padding: 10, borderBottomWidth: 1 }}>
-            <Text>{index+1}{item}</Text>
-          </View>
-        )}
-      />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Login">
+        
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Signup" component={SignupScreen} />
+        <Stack.Screen name="Main" component={BottomTabs} />
+        <Stack.Screen name="EventDetails" component={EventDetailsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
